@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100905">
+<meta name="description" content="TAU Lounge Restaurant — меню, атмосфера и онлайн-заказ в Павлодаре.">
+<title>TAU Lounge Restaurant — Павлодар</title>
+<link rel="icon" type="image/x-icon" href="./favicon.ico"><link rel="icon" type="image/png" sizes="256x256" href="./assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="cursor-glow" aria-hidden="true"></div><canvas id="dust" aria-hidden="true"></canvas>
+<div class="site-shell">
+  <header class="hero" id="top">
+    <div class="hero-shade"></div>
+    <div class="hero-center">
+      <button class="enter-button" id="enterButton" aria-expanded="false">
+        <span class="enter-monogram"><img src="./assets/tau-logo-round.png" alt=""></span>
+        <span class="enter-word">TAU</span>
+        <span class="enter-caption" data-ru="ОТКРЫТЬ" data-kz="АШУ">ОТКРЫТЬ</span>
+        <span class="enter-ring"></span>
+      </button>
+    </div>
+  </header>
+
+  <aside class="side-drawer" id="sideDrawer" aria-label="Главная навигация">
+    <div class="drawer-brand"><img src="./assets/tau-logo-round.png" alt="TAU"><span>TAU</span></div>
+    <button class="drawer-close" id="drawerClose" aria-label="Закрыть меню">×</button>
+    <nav class="drawer-nav">
+      <a href="#menu" class="nav-item"><span class="nav-icon">♜</span><span data-ru="МЕНЮ" data-kz="МӘЗІР">МЕНЮ</span></a>
+      <a href="#gallery" class="nav-item"><span class="nav-icon">▧</span><span data-ru="ГАЛЕРЕЯ" data-kz="ГАЛЕРЕЯ">ГАЛЕРЕЯ</span></a>
+      <a href="#about" class="nav-item"><span class="nav-icon">⌂</span><span data-ru="О ЗАВЕДЕНИИ" data-kz="МЕЙРАМХАНА ТУРАЛЫ">О ЗАВЕДЕНИИ</span></a>
+      <a href="#contacts" class="nav-item"><span class="nav-icon">⌕</span><span data-ru="КОНТАКТЫ" data-kz="БАЙЛАНЫС">КОНТАКТЫ</span></a>
+      <a href="#support" class="nav-item"><span class="nav-icon">◉</span><span data-ru="ТЕХПОДДЕРЖКА" data-kz="ТЕХНИКАЛЫҚ ҚОЛДАУ">ТЕХПОДДЕРЖКА</span></a>
+      <a href="#cart" class="nav-item cart-nav" id="cartOpen"><span class="nav-icon">♧</span><span data-ru="КОРЗИНА" data-kz="СЕБЕТ">КОРЗИНА</span><b id="cartCount">0</b></a>
+    </nav>
+    <div class="drawer-bottom">
+      <button class="language-toggle" id="languageToggle">ҚАЗ / РУС</button>
+      <a class="instagram-link" href="https://www.instagram.com/tau.lounge.pvl?bqrl=MXJ6dGQ5NHh5NjZmNQ==" target="_blank" rel="noopener" aria-label="Instagram">◎</a>
+    </div>
+  </aside>
+  <button id="drawerTab" class="drawer-tab hidden" aria-label="Открыть навигацию">›</button>
+
+  <main>
+    <section class="intro-section section" id="welcome">
+      <div class="section-kicker">TAU — VISIT US</div>
+      <h1 data-html-ru="Вкус встреч.<br><em>Атмосфера отдыха.</em>" data-html-kz="Дәмді кездесулер.<br><em>Демалыс атмосферасы.</em>">Вкус встреч.<br><em>Атмосфера отдыха.</em></h1>
+      <p data-ru="Европейская и восточная кухня в пространстве, где каждая деталь создана для особенных моментов." data-kz="Әрбір сәт ерекше болатын кеңістіктегі еуропалық және шығыс асханасы.">Европейская и восточная кухня в пространстве, где каждая деталь создана для особенных моментов.</p>
+      <a class="outline-cta" href="#menu" data-ru="ОТКРЫТЬ МЕНЮ" data-kz="МӘЗІРДІ АШУ">ОТКРЫТЬ МЕНЮ <span>↗</span></a>
+    </section>
+
+    <section class="menu-section section" id="menu">
+      <div class="section-heading">
+        <div><div class="section-kicker">TAU SIGNATURE</div><h2 data-ru="Наше меню" data-kz="Біздің мәзір">Наше меню</h2></div>
+        <div class="menu-search-wrap"><input id="menuSearch" type="search" placeholder="Поиск по меню..." aria-label="Поиск по меню"><span>⌕</span></div>
+      </div>
+      <div class="category-list" id="categoryList"></div>
+      <div class="menu-meta"><span id="menuTotal">118 позиций</span><span>ЦЕНЫ УКАЗАНЫ В ₸</span></div>
+      <div class="dish-grid" id="dishGrid" aria-live="polite"></div>
+      <div class="menu-pagination" id="menuPagination" aria-label="Страницы меню">
+        <button type="button" id="menuPrev" aria-label="Предыдущая страница">‹</button>
+        <span id="pageIndicator">1 / 15</span>
+        <button type="button" id="menuNext" aria-label="Следующая страница">›</button>
+      </div>
+    </section>
+
+    <section class="gallery-section section" id="gallery">
+      <div class="mountain-backdrop"></div><div class="mountain-mark"><img src="./assets/tau-logo-full-circle.png" alt="TAU Lounge"></div>
+      <div class="section-kicker">TAU — MOMENTS</div>
+      <h2 data-ru="Атмосфера TAU" data-kz="TAU атмосферасы">Атмосфера TAU</h2>
+      <p class="gallery-intro" data-ru="Пространство для встреч, вкуса и впечатлений." data-kz="Кездесулер, дәм мен әсерлерге арналған кеңістік.">Пространство для встреч, вкуса и впечатлений.</p>
+      <div class="gallery-grid" id="galleryGrid">
+        <button class="gallery-photo photo-large" data-full="./assets/gallery/tau-main-hall.jpg"><img src="./assets/gallery/tau-main-hall.jpg" alt="Основной зал TAU"><span>Основной зал</span></button>
+        <button class="gallery-photo" data-full="./assets/gallery/tau-logo-interior.jpg"><img src="./assets/gallery/tau-logo-interior.jpg" alt="Логотип TAU в интерьере"><span>Детали интерьера</span></button>
+        <button class="gallery-photo" data-full="./assets/gallery/tau-summer-terrace.jpg"><img src="./assets/gallery/tau-summer-terrace.jpg" alt="Летняя терраса"><span>Летняя терраса</span></button>
+        <button class="gallery-photo" data-full="./assets/gallery/tau-facade.jpg"><img src="./assets/gallery/tau-facade.jpg" alt="Фасад TAU"><span>TAU Lounge</span></button>
+        <button class="gallery-photo" data-full="./assets/gallery/tau-table-detail.jpg"><img src="./assets/gallery/tau-table-detail.jpg" alt="Стол и интерьерные детали"><span>Атмосфера вечера</span></button>
+        <button class="gallery-photo" data-full="./assets/gallery/tau-dining-room.jpg"><img src="./assets/gallery/tau-dining-room.jpg" alt="Обеденная зона TAU"><span>Пространство TAU</span></button>
+      </div>
+      <div class="phone-stage">
+        <div class="stage-caption"><span>TAU · DIGITAL EXPERIENCE</span><small>Мобильная версия сайта</small></div>
+        <div class="phone-plinth"><div class="phone-model" aria-label="Демонстрация мобильной версии TAU">
+          <div class="phone-frame"><div class="phone-screen">
+            <div class="phone-status">9:41 <span>●●● ▰</span></div>
+            <img src="./assets/tau-logo-round.png" alt="TAU" class="phone-logo">
+            <div class="phone-title">TAU</div><div class="phone-small">LOUNGE RESTAURANT</div>
+            <div class="phone-preview-image"></div>
+            <div class="phone-preview-nav"><span>МЕНЮ</span><span>ГАЛЕРЕЯ</span><span>КОНТАКТЫ</span></div>
+            <div class="phone-preview-button">ОТКРЫТЬ МЕНЮ</div>
+          </div></div>
+        </div></div>
+        <p class="phone-note">Погрузитесь в атмосферу TAU — даже с экрана телефона</p>
+      </div>
+    </section>
+
+    <section class="about-section section" id="about">
+      <div class="about-image"><img src="./assets/gallery/tau-dining-room.jpg" alt="Интерьер ресторана TAU"></div>
+      <div class="about-copy"><div class="section-kicker">ABOUT TAU</div><h2 data-ru="Место для вкусных встреч и отдыха" data-kz="Дәмді кездесулер мен демалыс орны">Место для вкусных встреч и отдыха</h2>
+        <p data-ru="TAU Lounge — место для вкусных встреч и отдыха. К вашим услугам европейская и восточная кухня, караоке, летняя терраса, банкетный зал и прямые трансляции спортивных событий." data-kz="TAU Lounge — дәмді кездесулер мен демалысқа арналған орын. Сіздерге еуропалық және шығыс асханасы, караоке, жазғы терраса, банкет залы және спорттық іс-шаралардың тікелей көрсетілімдері ұсынылады.">TAU Lounge — место для вкусных встреч и отдыха. К вашим услугам европейская и восточная кухня, караоке, летняя терраса, банкетный зал и прямые трансляции спортивных событий.</p>
+        <div class="feature-list"><span data-ru="🍽 Европейская и восточная кухня" data-kz="🍽 Еуропалық және шығыс асханасы">🍽 Европейская и восточная кухня</span><span data-ru="🎤 Караоке" data-kz="🎤 Караоке">🎤 Караоке</span><span data-ru="🍹 Летняя терраса" data-kz="🍹 Жазғы терраса">🍹 Летняя терраса</span><span data-ru="✧ Банкеты" data-kz="✧ Банкеттер">✧ Банкеты</span><span data-ru="⚽ Прямые трансляции" data-kz="⚽ Тікелей көрсетілімдер">⚽ Прямые трансляции</span></div>
+        <div class="visit-us">TAU — VISIT US</div>
+      </div>
+    </section>
+
+    <section class="contacts-section section" id="contacts">
+      <div class="section-kicker">FIND US</div><h2 data-ru="Будем рады видеть вас" data-kz="Сіздерді асыға күтеміз">Будем рады видеть вас</h2>
+      <div class="contact-grid">
+        <div><small data-ru="АДРЕС" data-kz="МЕКЕНЖАЙ">АДРЕС</small><p>Максима Горького, 142/1<br>Павлодар, Казахстан</p></div>
+        <div><small data-ru="ГРАФИК РАБОТЫ" data-kz="ЖҰМЫС УАҚЫТЫ">ГРАФИК РАБОТЫ</small><p>Пн–Чт и Вс: 08:00–01:00<br>Пт–Сб: 08:00–02:00</p></div>
+        <div><small data-ru="БРОНИРОВАНИЕ И ВОПРОСЫ" data-kz="БРОНЬ ЖӘНЕ СҰРАҚТАР">БРОНИРОВАНИЕ И ВОПРОСЫ</small><p><a href="https://wa.me/77004242607" target="_blank" rel="noopener">+7 700 424 2607</a></p></div>
+      </div>
+    </section>
+    <section class="support-section" id="support"><div><small>NEED HELP?</small><h2 data-ru="Техподдержка" data-kz="Техникалық қолдау">Техподдержка</h2><p data-ru="Вопросы по работе сайта и онлайн-заказу" data-kz="Сайт жұмысы және онлайн тапсырыс бойынша сұрақтар">Вопросы по работе сайта и онлайн-заказу</p></div><a href="https://wa.me/77071882267" target="_blank" rel="noopener">+7 707 188 2267 <span>↗</span></a></section>
+  </main>
+  <footer><span>© TAU LOUNGE RESTAURANT</span><span>MADE FOR MOMENTS</span><a href="https://www.instagram.com/tau.lounge.pvl?bqrl=MXJ6dGQ5NHh5NjZmNQ==" target="_blank" rel="noopener">INSTAGRAM ↗</a></footer>
+</div>
+
+<div class="cart-panel" id="cartPanel" aria-hidden="true">
+  <div class="cart-head"><div><small>TAU — ORDER</small><h2 data-ru="Ваша корзина" data-kz="Сіздің себетіңіз">Ваша корзина</h2></div><button id="cartClose" aria-label="Закрыть">×</button></div>
+  <div id="cartItems" class="cart-items"><p class="empty-cart">Корзина пока пуста</p></div>
+  <div class="cart-total"><span data-ru="ИТОГО" data-kz="БАРЛЫҒЫ">ИТОГО</span><strong id="cartTotal">0 ₸</strong></div>
+  <form id="checkoutForm" class="checkout-form">
+    <input name="name" placeholder="Ваше имя" data-placeholder-ru="Ваше имя" data-placeholder-kz="Атыңыз" required>
+    <input name="phone" placeholder="Телефон" data-placeholder-ru="Телефон" data-placeholder-kz="Телефон" required>
+    <input name="address" placeholder="Адрес доставки" data-placeholder-ru="Адрес доставки" data-placeholder-kz="Жеткізу мекенжайы" required>
+    <select name="payment"><option value="Наличными" data-ru="Оплата наличными" data-kz="Қолма-қол төлем">Оплата наличными</option><option value="Перевод" data-ru="Перевод / уточнить при подтверждении" data-kz="Аударым / растау кезінде нақтылау">Перевод / уточнить при подтверждении</option></select>
+    <button class="gold-button" type="submit" data-ru="ОФОРМИТЬ ЗАКАЗ В WHATSAPP" data-kz="WHATSAPP АРҚЫЛЫ ТАПСЫРЫС БЕРУ">ОФОРМИТЬ ЗАКАЗ В WHATSAPP</button>
+    <small>Заказ будет отправлен в WhatsApp ресторана для подтверждения. Онлайн-эквайринг не подключён.</small>
+  </form>
+</div>
+<div class="lightbox" id="lightbox"><button id="lightboxClose">×</button><img id="lightboxImage" alt="Фото галереи"></div>
+<div class="toast" id="toast"></div>
+<script type="module" src="./app.js"></script>
+</body></html>
